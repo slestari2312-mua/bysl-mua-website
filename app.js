@@ -31,7 +31,7 @@ document.addEventListener('keydown', event => {
    (event.shiftKey ? last : first)?.focus();
  }
 });
-function updateContactLinks(){ $('#weddingLink').href=wa('Halo BYSL_MUA, saya ingin konsultasi layanan Wedding Makeup.'); $('#footerWa').href=wa('Halo BYSL_MUA, saya ingin bertanya tentang layanan makeup.'); const insta=String(settings.instagram||'@bysl_mua').replace(/^@/,'');const tik=String(settings.tiktok||'@bysl_mua').replace(/^@/,'');$('#instagramLink').href='https://www.instagram.com/'+encodeURIComponent(insta)+'/';$('#tiktokLink').href='https://www.tiktok.com/@'+encodeURIComponent(tik);const logo=settings.logo_url||'logo-bysl.jpg';document.querySelectorAll('.brand-logo,.hero-logo').forEach(i=>{i.src=logo}); }
+function updateContactLinks(){ $('#weddingLink').href=wa('Halo BYSL_MUA, saya ingin konsultasi layanan Wedding Makeup.'); $('#footerWa').href=wa('Halo BYSL_MUA, saya ingin bertanya tentang layanan makeup.'); const insta=String(settings.instagram||'@bysl_mua').replace(/^@/,'');const tik=String(settings.tiktok||'@bysl_mua').replace(/^@/,'');$('#instagramLink').href='https://www.instagram.com/'+encodeURIComponent(insta)+'/';$('#tiktokLink').href='https://www.tiktok.com/@'+encodeURIComponent(tik);const logo = settings.logo_url || new URL('./logo-bysl.jpg', import.meta.url).href;document.querySelectorAll('.brand-logo,.hero-logo').forEach(i=>{i.src=logo}); }
 async function loadSettings(){
  if(!db){updateContactLinks();return}
  const {data,error}=await db.from('site_settings').select('key,value'); if(error){console.error(error);return}
